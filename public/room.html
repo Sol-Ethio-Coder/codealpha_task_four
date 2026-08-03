@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Room — Signal</title>
+
+<link rel="icon" type="image/png" href="/img/icon32.png" />
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+<link rel="shortcut icon" href="/favicon.ico" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<div class="room-shell">
+  <header class="room-header">
+    <div class="brand" style="font-size:1rem;"><span class="dot"></span> Signal</div>
+    <div style="display:flex; align-items:center; gap:14px;">
+      <span class="chip live" id="roomCodeChip"><span class="live-dot"></span> <span id="roomIdText" class="mono"></span></span>
+      <button class="btn sm ghost" id="copyLinkBtn">Copy invite link</button>
+      <div class="net-quality good" id="netQuality" title="Connection quality">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="room-stage">
+    <div class="video-grid" id="videoGrid"></div>
+  </main>
+
+  <aside class="sidebar">
+    <div class="side-tabs">
+      <div class="side-tab active" data-panel="chat">💬 Chat</div>
+      <div class="side-tab" data-panel="people">👥 People</div>
+      <div class="side-tab" data-panel="board">🖊️ Board</div>
+    </div>
+
+    <div class="side-panel active" id="panel-chat">
+      <div class="chat-list" id="chatList"></div>
+      <div class="typing-indicator" id="typingIndicator"></div>
+      <div class="chat-input-row">
+        <input id="chatInput" type="text" placeholder="Message everyone…" maxlength="2000" />
+        <button class="btn round sm" id="sendChatBtn" title="Send">➤</button>
+        <button class="btn round sm" id="attachBtn" title="Share a file">📎</button>
+        <input type="file" id="fileInput" hidden />
+      </div>
+    </div>
+
+    <div class="side-panel" id="panel-people">
+      <div class="participants-list" id="participantsList"></div>
+      <div style="padding:12px; border-top:1px solid var(--border);">
+        <button class="btn sm" id="muteAllBtn" style="width:100%;">🔇 Mute everyone (host)</button>
+      </div>
+    </div>
+
+    <div class="side-panel" id="panel-board">
+      <div class="whiteboard-wrap">
+        <canvas id="whiteboard"></canvas>
+        <div class="wb-toolbar">
+          <div class="wb-color selected" style="background:#111827" data-color="#111827"></div>
+          <div class="wb-color" style="background:#ef4444" data-color="#ef4444"></div>
+          <div class="wb-color" style="background:#6366f1" data-color="#6366f1"></div>
+          <div class="wb-color" style="background:#10b981" data-color="#10b981"></div>
+          <div class="wb-color" style="background:#f59e0b" data-color="#f59e0b"></div>
+          <button class="btn sm" id="clearBoardBtn">Clear</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <footer class="controls-bar">
+    <button class="btn round active-glow" id="micBtn" title="Mute / unmute">🎤</button>
+    <button class="btn round active-glow" id="camBtn" title="Camera on / off">📷</button>
+    <button class="btn round" id="screenBtn" title="Share screen">🖥️</button>
+    <button class="btn round" id="handBtn" title="Raise hand">✋</button>
+    <button class="btn round" id="reactionBtn" title="Send a reaction">😊</button>
+    <button class="btn round danger" id="leaveBtn" title="Leave call">📞</button>
+  </footer>
+</div>
+
+<div class="toast-stack" id="toastStack"></div>
+
+<div class="dev-credit">
+  <span class="heart">♥</span> Built by
+  <a href="https://sol-ethio-coder.netlify.app" target="_blank" rel="noopener">Sol Ethio Coder</a>
+</div>
+
+<!--
+  Loaded from a CDN instead of the same-origin /socket.io/socket.io.js path,
+  so this page works whether the frontend and backend share an origin or
+  are split across Netlify + Render. The actual connection target is set
+  in room.js via API_BASE (see /js/config.js).
+-->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+<script src="/js/config.js"></script>
+<script src="/js/toast.js"></script>
+<script src="/js/room.js"></script>
+</body>
+</html>

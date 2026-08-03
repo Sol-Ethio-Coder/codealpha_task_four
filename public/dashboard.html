@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard — Signal</title>
+
+<link rel="icon" type="image/png" href="/img/icon32.png" />
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+<link rel="shortcut icon" href="/favicon.ico" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/style.css" />
+
+<style>
+  .dash-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 22px; margin-top: 40px; }
+  @media (max-width: 800px) { .dash-grid { grid-template-columns: 1fr; } }
+  .dash-card { padding: 30px; }
+  .dash-card h2 { font-size: 1.3rem; margin-bottom: 6px; }
+  .dash-card p.hint { font-size: 0.85rem; margin-bottom: 22px; }
+  .toggle-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .switch { position: relative; width: 44px; height: 24px; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider { position: absolute; inset: 0; background: var(--border); border-radius: var(--radius-full); cursor: pointer; transition: 0.25s; }
+  .slider::before { content: ""; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: 0.25s var(--ease-spring); }
+  input:checked + .slider { background: var(--grad-primary); }
+  input:checked + .slider::before { transform: translateX(20px); }
+
+  .recent-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+  .recent-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+    background: var(--bg-elevated-2);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .recent-item:hover { border-color: var(--indigo-bright); transform: translateX(3px); }
+  .user-pill {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 14px; border-radius: var(--radius-full);
+    background: var(--bg-elevated-2); border: 1px solid var(--border);
+  }
+  .user-pill .av { width: 26px; height: 26px; border-radius: 50%; display:flex; align-items:center; justify-content:center; font-size:0.72rem; font-weight:700; color:#fff; }
+</style>
+</head>
+<body>
+<canvas class="node-field" id="nodeField"></canvas>
+
+<div class="wrap">
+  <header class="topbar reveal">
+    <div class="brand"><span class="dot"></span> Signal</div>
+    <div style="display:flex; align-items:center; gap:12px;">
+      <div class="user-pill" id="userPill"></div>
+      <button class="btn ghost sm" id="logoutBtn">Log out</button>
+    </div>
+  </header>
+
+  <section style="margin-top:20px;">
+    <h1 class="reveal" style="font-size:2rem;">Where to today?</h1>
+    <p class="reveal d1" style="margin-top:6px;">Start a new room or drop in on one with a code.</p>
+  </section>
+
+  <div class="dash-grid">
+    <div class="card dash-card hoverable reveal d1">
+      <h2>🚀 Start a new room</h2>
+      <p class="hint">You'll be the host — mute everyone, remove participants, and control the session.</p>
+
+      <div class="field"><label>Room name</label><input id="roomName" type="text" placeholder="Weekly sync, design review…" /></div>
+
+      <div class="toggle-row">
+        <div>
+          <div style="font-weight:600; font-size:0.9rem;">Private room</div>
+          <div style="font-size:0.78rem; color:var(--text-faint);">Require a passcode to join</div>
+        </div>
+        <label class="switch"><input type="checkbox" id="isPrivate" /><span class="slider"></span></label>
+      </div>
+
+      <div class="field" id="passcodeField" style="display:none;">
+        <label>Passcode</label><input id="passcode" type="text" placeholder="Shared with invitees" />
+      </div>
+
+      <button class="btn primary" id="createBtn" style="width:100%;">Create room</button>
+    </div>
+
+    <div class="card dash-card hoverable reveal d2">
+      <h2>🔑 Join with a code</h2>
+      <p class="hint">Got a room code from someone? Paste it below.</p>
+
+      <div class="field"><label>Room code</label><input id="joinCode" type="text" class="mono" placeholder="e.g. aB3xQz9K" /></div>
+      <button class="btn primary" id="joinBtn" style="width:100%;">Join room</button>
+
+      <div style="margin-top:26px;">
+        <div style="font-size:0.82rem; font-weight:600; color:var(--text-dim); margin-bottom:10px;">Recently visited</div>
+        <div class="recent-list" id="recentList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="dev-credit reveal">
+  <span class="heart">♥</span> Built by
+  <a href="https://sol-ethio-coder.netlify.app" target="_blank" rel="noopener">Sol Ethio Coder</a>
+</div>
+
+<div class="toast-stack" id="toastStack"></div>
+
+<script src="/js/config.js"></script>
+<script src="/js/node-field.js"></script>
+<script src="/js/toast.js"></script>
+<script src="/js/dashboard.js"></script>
+</body>
+</html>

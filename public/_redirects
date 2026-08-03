@@ -1,0 +1,4 @@
+# Netlify only serves static files — there's no server-side route matching
+# like Express has. This rewrite makes /room/abc123 serve room.html while
+# keeping the URL as-is, so room.js can still read the roomId from the path.
+/room/*  /room.html  200
