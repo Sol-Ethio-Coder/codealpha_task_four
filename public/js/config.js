@@ -9,4 +9,4 @@
 //   const API_BASE = "https://signal-backend.onrender.com";
 //
 // Do NOT add a trailing slash.
-const API_BASE = "";
+const API_BASE = "https://signal-backend-sof1.onrender.com";
